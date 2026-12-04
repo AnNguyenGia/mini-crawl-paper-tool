@@ -1,0 +1,21 @@
+# Example Codex CLI MCP configuration snippet (copy into ~/.codex/config.toml).
+# Runs Universal Knowledge MCP locally over stdio using uv.
+
+[mcp_servers.universal_knowledge]
+command = "uv"
+args = [
+  "--directory",
+  "/ABSOLUTE/PATH/TO/universal-knowledge-mcp",
+  "run",
+  "ukmcp",
+  "--transport",
+  "stdio",
+]
+
+[mcp_servers.universal_knowledge.env]
+APP_ENV = "development"
+LOG_LEVEL = "INFO"
+MCP_TRANSPORT = "stdio"
+ALLOWED_LOCAL_ROOTS = '["./data/input"]'
+CACHE_ENABLED = "false"
+# Populate keys in your local `.env` or environment when implementing Phases 2-4.

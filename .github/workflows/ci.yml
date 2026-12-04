@@ -1,0 +1,86 @@
+name: CI
+
+# Scaffolding-stage CI: validates formatting, lint, static types, unit/security
+# tests, and Docker buildability without calling any paid external APIs.
+# Production-stage gates (integration, evaluation, deployment) remain explicitly
+# separated until business logic is implemented.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, Type Check, and Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies (dev)
+        run: uv sync --extra dev
+
+      - name: Ruff lint
+        run: uv run ruff check src tests scripts
+
+      - name: Ruff format check
+        run: uv run ruff format --check src tests scripts
+
+      - name: Mypy static type check
+        run: uv run mypy src/ukmcp
+
+      - name: Pytest (offline unit & security tests)
+        run: uv run pytest -m "not integration and not e2e"
+
+      - name: Smoke test package and MCP server registration
+        run: uv run python scripts/smoke_test.py
+
+  security-checks:
+    name: Static Security Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies (dev)
+        run: uv sync --extra dev
+
+      - name: Ruff bandit security rules
+        run: uv run ruff check --select S src
+
+      # TODO[DEPLOY-003]: Add dependency vulnerability audit (pip-audit / uv audit)
+      # and secret scanning (gitleaks) when moving to production-ready CI.
+
+  docker-build:
+    name: Docker Build Validation
+    runs-on: ubuntu-latest
+    needs: [quality]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image (no push)
+        run: docker build --target runtime -t ukmcp:ci-check .
+
+      # TODO[DEPLOY-004]: Integrate Dagger pipeline for reproducible local + CI execution.

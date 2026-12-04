@@ -1,0 +1,24 @@
+# =============================================================================
+# Universal Knowledge MCP (UK-MCP) - Promptfoo Evaluation Configuration Template
+# TODO[EVAL-001]: Wire live UK-MCP provider script once Phase 5 (Synthesis) works.
+# Do NOT invoke paid LLM providers automatically in default CI.
+# =============================================================================
+
+description: "UK-MCP Knowledge Synthesis Quality & Security Evaluation Suite"
+
+prompts:
+  - file://../prompts/synthesizer.md
+
+# TODO[EVAL-001]: Configure custom Python provider calling UK-MCP SynthesisService
+# with your configured LLM_PROVIDER / SYNTHESIZER_MODEL environment variables.
+providers:
+  - id: "echo"
+    label: "template-placeholder-do-not-use-for-production-gates"
+
+defaultTest:
+  assert:
+    - type: python
+      value: file://assertions/xml_and_fidelity.py:assert_valid_collected_knowledge_xml
+
+tests:
+  - file://datasets/sample_cases.yaml

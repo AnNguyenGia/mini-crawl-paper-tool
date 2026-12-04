@@ -1,0 +1,36 @@
+name: Deploy (Template - Disabled)
+
+# Deployment template for Google Cloud Run (Streamable HTTP MCP Server).
+# INTENTIONALLY BLOCKED during scaffolding: production deployment is forbidden
+# until all core pipeline phases, security guardrails, and evaluation gates pass.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment (staging | production)"
+        required: true
+        default: "staging"
+
+permissions:
+  contents: read
+
+jobs:
+  deployment-guard:
+    name: Production Readiness Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Block premature deployment
+        run: |
+          echo "ERROR: Deployment is disabled in the scaffolding template."
+          echo "Complete Phases 1-8 and TODO-DEPLOY-001..005 before enabling deployment."
+          exit 1
+
+  # TODO[DEPLOY-002]: Implement Google Cloud Run deployment after readiness guard is satisfied.
+  # Required steps:
+  # 1. Authenticate via Workload Identity Federation (never static service-account JSON keys).
+  # 2. Build and push container image to Artifact Registry.
+  # 3. Deploy to Cloud Run with MCP_TRANSPORT=streamable-http and secret references.
+  # 4. Run post-deployment health and authentication verification.
+  #
+  # TODO[DEPLOY-004]: Evaluate Dagger module to unify local CI, container build, and deploy steps.

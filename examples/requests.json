@@ -1,0 +1,37 @@
+{
+  "examples": [
+    {
+      "name": "UC01_web_research_only",
+      "tool": "collect_knowledge",
+      "arguments": {
+        "query": "Compare Python asyncio TaskGroup vs gather error handling semantics",
+        "max_sources": 6,
+        "max_context_tokens": 20000,
+        "enable_web_search": true
+      }
+    },
+    {
+      "name": "UC02_local_pdf_only",
+      "tool": "collect_knowledge",
+      "arguments": {
+        "query": "Summarize the attention scaling equations and ablation table",
+        "local_file_paths": ["./data/input/sample_paper.pdf"],
+        "max_sources": 3,
+        "max_context_tokens": 25000,
+        "enable_web_search": false
+      }
+    },
+    {
+      "name": "UC04_hybrid_web_and_local_documents",
+      "tool": "collect_knowledge",
+      "arguments": {
+        "query": "How does our local architecture spec align with FastMCP Streamable HTTP best practices?",
+        "local_file_paths": ["./data/input/architecture_notes.md"],
+        "urls": ["https://gofastmcp.com/deployment/http"],
+        "max_sources": 8,
+        "max_context_tokens": 30000,
+        "enable_web_search": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+name: LLM Evaluation (Promptfoo)
+
+# Evaluation workflow is MANUAL-ONLY in the scaffolding stage.
+# It MUST NOT send requests to paid LLM/Search APIs automatically on every push.
+# Enable automatic PR gating only after business logic, golden datasets, and
+# deterministic scoring thresholds are implemented (see TODO-EVAL-004).
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "Evaluation dataset profile to run"
+        required: false
+        default: "smoke"
+      enable_live_eval:
+        description: "Explicit confirmation to run live LLM evaluation (uses API credits)"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  promptfoo-eval:
+    name: Promptfoo Quality Evaluation Gate
+    runs-on: ubuntu-latest
+    if: ${{ inputs.enable_live_eval == true }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify evaluation readiness gate
+        run: |
+          echo "TODO[EVAL-004]: Promptfoo live evaluation is gated until Synthesizer and datasets are implemented."
+          echo "Selected dataset: ${{ inputs.dataset }}"
+          exit 1
+
+      # TODO[EVAL-004]: Uncomment and wire once Phase 5 & Phase 8 are implemented:
+      # - name: Setup Node.js for Promptfoo
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: "22"
+      # - name: Run Promptfoo evaluation
+      #   working-directory: evals
+      #   env:
+      #     LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      #   run: npx promptfoo@latest eval --config promptfooconfig.yaml --output output/results.json

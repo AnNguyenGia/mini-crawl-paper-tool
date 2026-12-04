@@ -1,0 +1,158 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "universal-knowledge-mcp"
+version = "0.1.0"
+description = "Universal Knowledge MCP (UK-MCP): AI Knowledge Collection System over Model Context Protocol"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = { text = "MIT" }
+authors = [
+    { name = "UK-MCP Contributors" },
+]
+keywords = ["mcp", "fastmcp", "knowledge", "llm", "context", "extraction"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+# Core dependencies required to run the template, schemas, config, logging, and MCP server.
+dependencies = [
+    "fastmcp>=2.10.0",
+    "httpx>=0.28.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.8.0",
+    "pyyaml>=6.0.2",
+    "structlog>=25.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.15.0",
+    "pre-commit>=4.1.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.9.0",
+    "types-PyYAML>=6.0.12",
+]
+search = [
+    "tavily-python>=0.5.0",
+    "exa-py>=1.9.0",
+]
+web = [
+    "crawl4ai>=0.5.0",
+    "firecrawl-py>=1.12.0",
+]
+docs-fast = [
+    "pymupdf4llm>=0.0.17",
+]
+docs-office = [
+    "markitdown>=0.1.0",
+]
+docs-deep = [
+    "docling>=2.25.0",
+]
+llm = [
+    "litellm>=1.60.0",
+    "tiktoken>=0.9.0",
+]
+cache = [
+    "redis>=5.2.0",
+]
+observability = [
+    "langfuse>=2.59.0",
+    "opentelemetry-api>=1.30.0",
+    "opentelemetry-sdk>=1.30.0",
+]
+
+[project.scripts]
+ukmcp = "ukmcp.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ukmcp"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "SIM",  # flake8-simplify
+    "ASYNC",# flake8-async
+    "S",    # flake8-bandit (security)
+    "N",    # pep8-naming
+    "RUF",  # ruff-specific rules
+]
+ignore = [
+    "S101", # assert is standard in tests and defensive checks
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ukmcp", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "S108", "S314"]
+"scripts/**/*.py" = ["S101", "T201"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+mypy_path = "src"
+packages = ["ukmcp"]
+
+[[tool.mypy.overrides]]
+module = [
+    "fastmcp.*",
+    "crawl4ai.*",
+    "docling.*",
+    "pymupdf4llm.*",
+    "markitdown.*",
+    "litellm.*",
+    "langfuse.*",
+    "tavily.*",
+    "exa_py.*",
+    "firecrawl.*",
+    "redis.*",
+    "opentelemetry.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: Fast isolated unit tests with no external network or paid API calls.",
+    "integration: Integration tests requiring local services or mocked external adapters.",
+    "security: Security guardrail tests (path traversal, SSRF, prompt injection).",
+    "e2e: End-to-end pipeline tests.",
+    "slow: Tests that take longer to execute.",
+]

@@ -1,0 +1,33 @@
+# =============================================================================
+# Universal Knowledge MCP (UK-MCP) - Default Configuration Profile
+# Lowest YAML priority; overridden by configs/{APP_ENV}.yaml, .env, and env vars.
+# Never place API keys or secrets in YAML files.
+# =============================================================================
+
+app_env: development
+log_level: INFO
+
+mcp_transport: stdio
+mcp_host: 127.0.0.1
+mcp_port: 8000
+
+search_provider: tavily
+
+max_sources: 10
+max_context_tokens: 30000
+max_web_concurrency: 5
+max_document_concurrency: 2
+request_timeout_seconds: 120
+
+allowed_local_roots:
+  - ./data/input
+max_file_size_mb: 50
+max_pdf_pages: 200
+
+cache_enabled: false
+redis_url: redis://localhost:6379/0
+cache_default_ttl_seconds: 3600
+
+langfuse_enabled: false
+otel_enabled: false
+eval_sample_rate: 0.05

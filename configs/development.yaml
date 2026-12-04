@@ -1,0 +1,6 @@
+# Development profile overrides (loaded when APP_ENV=development).
+log_level: DEBUG
+mcp_transport: stdio
+cache_enabled: false
+otel_enabled: false
+langfuse_enabled: false

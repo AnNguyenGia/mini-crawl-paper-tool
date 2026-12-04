@@ -1,0 +1,12 @@
+# Production profile overrides (loaded when APP_ENV=production).
+# Remote HTTP deployment disables arbitrary local filesystem access by default.
+log_level: INFO
+mcp_transport: streamable-http
+mcp_host: 0.0.0.0
+mcp_port: 8000
+max_web_concurrency: 5
+max_document_concurrency: 2
+cache_enabled: true
+otel_enabled: true
+langfuse_enabled: false
+eval_sample_rate: 0.05
