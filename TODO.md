@@ -6,7 +6,7 @@ Every `TODO` below has a **unique ID** linked 1-to-1 with `# TODO[...]` comments
 
 ## Phase 0 — Foundation (1 TODO)
 
-- [ ] `TODO-FOUNDATION-001` — `src/ukmcp/utils/hashing.py`: Implement `normalize_for_hashing()` and `compute_content_hash()` (CRLF/LF line-ending normalization and SHA-256 hex digest).
+- [x] `TODO-FOUNDATION-001` — `src/ukmcp/utils/hashing.py`: Implement `normalize_for_hashing()` and `compute_content_hash()` (CRLF/LF line-ending normalization and SHA-256 hex digest).
 
 ## Phase 1 — MCP Fundamentals (3 TODOs)
 

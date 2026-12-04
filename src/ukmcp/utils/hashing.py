@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
+import hashlib
+
 
 def normalize_for_hashing(text: str) -> str:
-    """Normalize line endings and ignorable trailing whitespace prior to hashing.
+    """Normalize line endings and ignorable blank lines prior to hashing.
+
+    Converts CRLF (`\\r\\n`) and CR (`\\r`) line endings to LF (`\\n`), and removes
+    leading and trailing blank lines (empty or horizontal-whitespace-only lines)
+    without altering code indentation or whitespace inside fenced code blocks.
 
     Args:
         text: Raw Markdown or text payload.
@@ -12,21 +18,17 @@ def normalize_for_hashing(text: str) -> str:
     Returns:
         Canonical text representation suitable for deterministic SHA-256 hashing.
     """
-    # TODO[FOUNDATION-001]: Implement canonical text normalization and SHA-256 content hashing.
-    #
-    # Learning objectives:
-    # - Produce stable hashes across Windows (`\r\n`) and POSIX (`\n`) environments.
-    # - Keep semantic whitespace inside fenced code blocks untouched.
-    #
-    # Implementation steps:
-    # 1. Convert `\r\n` and `\r` line endings to `\n`.
-    # 2. Strip trailing blank lines at start/end of document without altering code indentation.
-    # 3. Return normalized string.
-    #
-    # Acceptance criteria:
-    # - Identical text with CRLF vs LF produces the exact same hash.
-    _ = text
-    raise NotImplementedError("TODO-FOUNDATION-001")
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    lines = normalized.split("\n")
+
+    start = 0
+    end = len(lines)
+    while start < end and lines[start].strip(" \t") == "":
+        start += 1
+    while end > start and lines[end - 1].strip(" \t") == "":
+        end -= 1
+
+    return "\n".join(lines[start:end])
 
 
 def compute_content_hash(text: str) -> str:
@@ -38,6 +40,5 @@ def compute_content_hash(text: str) -> str:
     Returns:
         64-character lowercase SHA-256 hex digest.
     """
-    # TODO[FOUNDATION-001]: Normalize `text` via `normalize_for_hashing` and return SHA-256 hex.
-    _ = text
-    raise NotImplementedError("TODO-FOUNDATION-001")
+    canonical = normalize_for_hashing(text)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()

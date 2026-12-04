@@ -17,7 +17,6 @@ def test_extractor_router_resolves_web_extractor(app_container: AppContainer) ->
 
 
 @pytest.mark.unit
-@pytest.mark.xfail(raises=NotImplementedError, strict=True, reason="TODO-FOUNDATION-001")
 def test_content_hash_normalizes_crlf_and_lf() -> None:
     hash_lf = compute_content_hash("# Title\nLine 1\n")
     hash_crlf = compute_content_hash("# Title\r\nLine 1\r\n")
